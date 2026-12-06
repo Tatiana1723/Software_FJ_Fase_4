@@ -1,0 +1,160 @@
+2026-12-06 17:05:59,898 - INFO - Inicio de la simulacion del sistema.
+2026-12-06 17:05:59,900 - INFO - Cliente C001 registrado.
+2026-12-06 17:05:59,900 - INFO - Operacion 1 exitosa.
+2026-12-06 17:05:59,901 - ERROR - Operacion 2: El correo electronico no es valido.
+Traceback (most recent call last):
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 499, in ejecutar_operacion
+    resultado = operacion()
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 546, in <lambda>
+    sistema.registrar_cliente(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        "C002", "Carlos Perez",
+        ^^^^^^^^^^^^^^^^^^^^^^^
+        "correo_invalido", "3111234567"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 396, in registrar_cliente
+    cliente = Cliente(identificador, nombre, correo, telefono)
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 79, in __init__
+    raise DatosInvalidosError("El correo electronico no es valido.")
+DatosInvalidosError: El correo electronico no es valido.
+2026-12-06 17:05:59,905 - INFO - Cliente C003 registrado.
+2026-12-06 17:05:59,905 - INFO - Operacion 3 exitosa.
+2026-12-06 17:05:59,906 - ERROR - Operacion 4: El identificador C001 ya existe.
+Traceback (most recent call last):
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 499, in ejecutar_operacion
+    resultado = operacion()
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 562, in <lambda>
+    sistema.registrar_cliente(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        "C001", "Maria Lopez",
+        ^^^^^^^^^^^^^^^^^^^^^^
+        "maria@gmail.com", "3131234567"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 398, in registrar_cliente
+    self.verificar_duplicado(
+    ~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.__clientes, cliente.identificador
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 389, in verificar_duplicado
+    raise OperacionNoPermitidaError(
+        f"El identificador {identificador} ya existe."
+    )
+OperacionNoPermitidaError: El identificador C001 ya existe.
+2026-12-06 17:05:59,908 - INFO - Servicio S001 registrado.
+2026-12-06 17:05:59,908 - INFO - Operacion 5 exitosa.
+2026-12-06 17:05:59,909 - INFO - Servicio S002 registrado.
+2026-12-06 17:05:59,909 - INFO - Operacion 6 exitosa.
+2026-12-06 17:05:59,909 - INFO - Servicio S003 registrado.
+2026-12-06 17:05:59,909 - INFO - Operacion 7 exitosa.
+2026-12-06 17:05:59,910 - ERROR - Operacion 8: La tarifa debe ser un numero positivo.
+Traceback (most recent call last):
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 499, in ejecutar_operacion
+    resultado = operacion()
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 591, in <lambda>
+    sistema.registrar_servicio(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        "sala", "S004", "Sala principal", -20000
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 421, in registrar_servicio
+    servicio = tipos[tipo](identificador, nombre, tarifa)
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 135, in __init__
+    raise DatosInvalidosError("La tarifa debe ser un numero positivo.")
+DatosInvalidosError: La tarifa debe ser un numero positivo.
+2026-12-06 17:05:59,912 - INFO - Reserva R001 confirmada.
+2026-12-06 17:05:59,912 - INFO - Finalizo el procesamiento de la reserva R001.
+2026-12-06 17:05:59,912 - INFO - Reserva R001 registrada.
+2026-12-06 17:05:59,912 - INFO - Operacion 9 exitosa.
+2026-12-06 17:05:59,912 - ERROR - Error en reserva R002: El servicio solicitado no esta disponible.
+2026-12-06 17:05:59,912 - INFO - Finalizo el procesamiento de la reserva R002.
+2026-12-06 17:05:59,913 - ERROR - Operacion 10: No fue posible procesar la reserva.
+Traceback (most recent call last):
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 334, in procesar
+    costo = self.confirmar(impuesto, descuento)
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 300, in confirmar
+    raise ServicioNoDisponibleError(
+        "El servicio solicitado no esta disponible."
+    )
+ServicioNoDisponibleError: El servicio solicitado no esta disponible.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 499, in ejecutar_operacion
+    resultado = operacion()
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 605, in <lambda>
+    sistema.crear_reserva(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        "R002", "C003", "S001", 2
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 450, in crear_reserva
+    reserva.procesar(impuesto, descuento)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 342, in procesar
+    raise ReservaError(
+        "No fue posible procesar la reserva."
+    ) from error
+ReservaError: No fue posible procesar la reserva.
+2026-12-06 17:05:59,916 - ERROR - Operacion 11: La duracion debe ser positiva.
+Traceback (most recent call last):
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 499, in ejecutar_operacion
+    resultado = operacion()
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 612, in <lambda>
+    sistema.crear_reserva(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        "R003", "C001", "S002", -5
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 442, in crear_reserva
+    reserva = Reserva(
+        identificador, cliente, servicio, duracion
+    )
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 272, in __init__
+    servicio.validar_parametros(duracion)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 219, in validar_parametros
+    self.validar_duracion(duracion)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 171, in validar_duracion
+    raise DatosInvalidosError("La duracion debe ser positiva.")
+DatosInvalidosError: La duracion debe ser positiva.
+2026-12-06 17:05:59,918 - INFO - Reserva R004 confirmada.
+2026-12-06 17:05:59,918 - INFO - Finalizo el procesamiento de la reserva R004.
+2026-12-06 17:05:59,919 - INFO - Reserva R004 registrada.
+2026-12-06 17:05:59,919 - INFO - Operacion 12 exitosa.
+2026-12-06 17:05:59,919 - INFO - Reserva R001 cancelada.
+2026-12-06 17:05:59,919 - INFO - Operacion 13 exitosa.
+2026-12-06 17:05:59,920 - ERROR - Operacion 14: La reserva ya se encuentra cancelada.
+Traceback (most recent call last):
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 499, in ejecutar_operacion
+    resultado = operacion()
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 632, in <lambda>
+    sistema.cancelar_reserva("R001")
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 463, in cancelar_reserva
+    reserva.cancelar()
+    ~~~~~~~~~~~~~~~~^^
+  File "c:\Users\Equipo-PC\Desktop\Software_FJ_Fase_4\main.py", line 319, in cancelar
+    raise OperacionNoPermitidaError(
+        "La reserva ya se encuentra cancelada."
+    )
+OperacionNoPermitidaError: La reserva ya se encuentra cancelada.
+2026-12-06 17:05:59,921 - INFO - Reserva R005 confirmada.
+2026-12-06 17:05:59,922 - INFO - Finalizo el procesamiento de la reserva R005.
+2026-12-06 17:05:59,922 - INFO - Reserva R005 registrada.
+2026-12-06 17:05:59,922 - INFO - Operacion 15 exitosa.
+2026-12-06 17:05:59,922 - INFO - Reserva R006 confirmada.
+2026-12-06 17:05:59,922 - INFO - Finalizo el procesamiento de la reserva R006.
+2026-12-06 17:05:59,922 - INFO - Reserva R006 registrada.
+2026-12-06 17:05:59,923 - INFO - Operacion 16 exitosa.
+2026-12-06 17:05:59,924 - INFO - Simulacion finalizada correctamente.
